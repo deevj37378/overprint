@@ -178,7 +178,9 @@ test('a full year: every day meets its weekday rules', (t) => {
   );
   // The first call is cold (it also computes 52 earlier first-choice prints for the
   // no-repeat check); the server caches each day's puzzle in Redis.
-  assert.ok(slowest.ms < 400, `slowest day took ${slowest.ms} ms`);
+  // One day's wall-clock time is noisy on CI, where typecheck, lint and build share the
+  // same cores, so this limit is loose. The average below is the real speed check.
+  assert.ok(slowest.ms < 2000, `slowest day took ${slowest.ms} ms`);
   assert.ok(
     totalMs / dates.length < 20,
     `average ${totalMs / dates.length} ms`
